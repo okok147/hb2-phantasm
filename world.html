@@ -111,6 +111,9 @@ button:disabled{opacity:.5;cursor:not-allowed}#pathBox .head h2{flex-basis:100%}
 #clovers td{white-space:nowrap;font-variant-numeric:tabular-nums}
 #clovers p{line-height:1.65}#clovers code{font:inherit;font-weight:700}
 #clovers .step h3{display:block}
+#shortcut{border-left:4px solid #007460;background:#eef7f4;padding:12px 14px;margin:0 0 12px;line-height:1.55}
+#shortcut strong{font-size:19px;color:#005947}#shortcut p{margin:4px 0 10px;color:#161616}
+#shortcut button{font-size:14px;padding:6px 10px;margin:2px 5px 2px 0}#shortcut button[aria-pressed=true]{background:#111;color:white}
 </style><style>
 #homeBar{display:flex;align-items:center;gap:12px}
 #homeMenu{display:inline-block;position:relative;padding:0;background:white;border:0;margin:0;font:700 16px/1.4 system-ui}
@@ -199,12 +202,15 @@ button:disabled{opacity:.5;cursor:not-allowed}#pathBox .head h2{flex-basis:100%}
 #clovers td{white-space:nowrap;font-variant-numeric:tabular-nums}
 #clovers p{line-height:1.65}#clovers code{font:inherit;font-weight:700}
 #clovers .step h3{display:block}
+#shortcut{border-left:4px solid #007460;background:#eef7f4;padding:12px 14px;margin:0 0 12px;line-height:1.55}
+#shortcut strong{font-size:19px;color:#005947}#shortcut p{margin:4px 0 10px;color:#161616}
+#shortcut button{font-size:14px;padding:6px 10px;margin:2px 5px 2px 0}#shortcut button[aria-pressed=true]{background:#111;color:white}
 </style>
 <header><div id="homeBar"><details id="homeMenu"><summary title="首頁選單" aria-label="首頁選單"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg></summary><div><a href="./">幻境迷城</a><a aria-current="page" href="world.html">世界地圖</a><a href="world.html?guide=fly">任務與裝備</a><a href="https://play.hb2online.com/" target="_blank" rel="noopener">進入遊戲 ↗</a></div></details><script>for(const k of ['click','keydown'])document.addEventListener(k,e=>{const h=document.getElementById('homeMenu');if(e.key==='Escape'||k==='click'&&!h.contains(e.target))h.open=false})</script><div><small>HB2 REBORN　/　非官方攻略</small><h1>世界地圖</h1></div></div><button id="share">複製連結</button></header>
 <div id="find"><input type="search" id="search" aria-label="搜尋地圖、怪物、NPC、任務或物品" placeholder="地圖、怪物、NPC、任務或裝備…" autocomplete="off"><div id="hits"></div></div>
 <div id="controls"><label>起點<select id="start"></select></label><button id="swap" aria-label="交換起點與終點">⇄</button><label>終點<select id="end"></select></label></div>
 <div class="chips"><button class="solid" data-guide="fly">免費飛行法寶任務</button><button data-guide="clover">防爆草</button><button data-target="2207">不戮堡</button><button data-target="1031">虎族邦城</button><button data-target="1084">乘風之村</button><button data-guide="staff">霞雲法杖三式</button><button data-guide="awake">覺醒前置</button></div>
-<div id="layout"><section id="pathBox"><div class="head"><h2 id="title"></h2><button id="copy">複製路線</button><button id="walk">複製守候路線碼</button></div><p id="distance"></p><div id="atlas"><div id="atlasMain"><div id="atlasBar"></div><div id="plane"><div id="sheet"></div><div class="north">N<br><b>↑</b></div><div id="zoom"><button data-z="-0.5">−</button><button data-z="0">重設</button><button data-z="0.5">＋</button></div><div class="key" id="source"></div></div><div id="layers"></div><div id="hint" aria-live="polite"></div></div><aside id="rail"><h3>沿途地圖</h3><div id="route"></div></aside></div></section><div id="below"><section id="info"></section>
+<div id="layout"><section id="pathBox"><div class="head"><h2 id="title"></h2><button id="copy">複製路線</button><button id="walk">複製守候路線碼</button></div><div id="shortcut" hidden></div><p id="distance"></p><div id="atlas"><div id="atlasMain"><div id="atlasBar"></div><div id="plane"><div id="sheet"></div><div class="north">N<br><b>↑</b></div><div id="zoom"><button data-z="-0.5">−</button><button data-z="0">重設</button><button data-z="0.5">＋</button></div><div class="key" id="source"></div></div><div id="layers"></div><div id="hint" aria-live="polite"></div></div><aside id="rail"><h3>沿途地圖</h3><div id="route"></div></aside></div></section><div id="below"><section id="info"></section>
 <section id="guide"><h2>任務與裝備</h2><select id="pick" aria-label="選擇任務或裝備"></select><details><summary style="cursor:pointer;font-weight:bold">幻境迷城掉落物品</summary><select id="drop" aria-label="選擇迷城掉落物品"></select></details><div id="steps"></div></section></div>
 </div><footer>底圖參考 <a href="https://holybeast.online/">Holy Beast Online ↗</a>　·　資料來自 <a href="https://wiki.hb2online.com/db/maps/">HB2 地圖資料庫 ↗</a>　·　2027.01.02<br>傳送門依 <a href="https://play.hb2online.com/data/data/db/GatewayArea.ini">HB2 GatewayArea</a> 與 <a href="https://play.hb2online.com/data/data/db/node.ini">地圖尺寸</a> 整理。方向以北朝上，非鏡頭方向。<a href="https://holybeast.online/map">路牌與 NPC 參考</a> 不代表傳送點。優先採用已知出口，再按過圖次數選路，不含卷軸、活動捷徑或入場條件。守候 v1.10.1 實驗尋路：複製路線碼，在起點關閉 AUTO H 和 M 地圖，回到 Safari 守候貼上後啟動。請保持遊戲在前景，Esc 停止。朝陽城以南城區為起點，乘風之村位於風鳴古峽。<br><a href="./">幻境迷城路線與掉落</a>　／　<a href="https://play.hb2online.com/">進入遊戲 ↗</a></footer>
 <script>
@@ -248,6 +254,7 @@ function path(a,b){
 function outgoing(i,j){return gates[i+'-'+j]||[]}
 function describeGate(i,j,detail=false){
  if(j==null)return '抵達終點'
+ if(direct&&i===from&&j===to)return '冒險傳送石 → '+stoneLabel()+'（免費）'
  const choices=outgoing(i,j)
  if(!choices.length)return '入口待核實'
  return choices.map(([x,y,a,b,dir,hint])=>dir+' ('+Math.round(x)+', '+Math.round(y)+')'+(hint?' · '+hint:detail?' → 落地 ('+Math.round(a)+', '+Math.round(b)+')':'')).join(detail?'<br>':' ／ ')
@@ -255,7 +262,7 @@ function describeGate(i,j,detail=false){
 const files={"1001": "1001-1ed7b943.webp", "1002": "1002-d3e8d5f0.webp", "1003": "1003-c1376930.webp", "1004": "1004-6b1b127f.webp", "1007": "1007-59d48b17.webp", "1011": "1011-56ddd358.webp", "1012": "1012-f749c833.webp", "1016": "1016-14598b97.webp", "1021": "1021-bae5a3da.webp", "1025": "1025-1419cea2.webp", "1080": "1080-81c67a6d.webp", "1081": "1081-8fef442f.webp", "1082": "1082-9a2ad617.webp", "2101": "2101-6ce9ca14.webp", "2102": "2102-f9442bf3.webp", "2103": "2103-4a780964.webp", "2104": "2104-cdef5f1e.webp", "2105": "2105-710e5b98.webp", "2106": "2106-44a21b99.webp", "2201": "2201-18e92768.webp", "2202": "2202-45d1ea45.webp", "2205": "2205-4286236a.webp", "2206": "2206-33476d38.webp", "3000": "3000-d4146a9e.webp", "1005": "1005-1cb8a5a9.webp", "1006": "1006-132a8a1b.webp", "1008": "1008-f4745ef9.webp", "1009": "1009-531673bf.webp", "1010": "1010-1e01fdae.webp", "1019": "1019-39c1d139.webp", "1028": "1028-7a4bbd35.webp", "1030": "1030-536279a9.webp", "1031": "1031-f50fa2ea.webp", "1038": "1038-c6cd288c.webp", "1083": "1083-7f5f8ee3.webp", "1084": "1084-d1df23b7.webp", "1411": "1411-041d9ee6.webp", "1412": "1412-4933a283.webp", "1415": "1415-8bb41603.webp", "1416": "1416-a8e95d6d.webp", "1419": "1419-633ebe99.webp", "1420": "1420-1b13fdb0.webp", "1421": "1421-7c1a880d.webp", "1422": "1422-4c778307.webp", "1423": "1423-9ba21990.webp", "1426": "1426-aee4034c.webp", "1427": "1427-552401e9.webp", "1428": "1428-ee32258a.webp", "1431": "1431-1685882f.webp", "1432": "1432-d4ce4275.webp", "1435": "1435-d7f7a913.webp", "1436": "1436-3cb21933.webp", "1437": "1437-3c7e3542.webp", "1438": "1438-180bed03.webp", "1439": "1439-c597d242.webp", "1517": "1517-599da7ea.webp", "1518": "1518-cc7784de.webp", "1519": "1519-bbd60eee.webp", "1520": "1520-04da8bf1.webp", "2203": "2203-d7e5c7c0.webp", "2204": "2204-193e9daf.webp", "2207": "2207-70be2684.webp", "31024": "31024-c0319950.webp"}
 function routeLine(i,k){
  const j=route[k+1]
- return '<button data-map="'+i+'" class="'+(i===focusId?'current':'')+'"><b>'+(k+1)+'</b><span>'+nameOf(i)+'<small>'+(j?outgoing(i,j)[0]?.[4]||'入口待核實':'終點')+'</small></span></button>'
+ return '<button data-map="'+i+'" class="'+(i===focusId?'current':'')+'"><b>'+(k+1)+'</b><span>'+nameOf(i)+'<small>'+(j?direct?'冒險傳送石':outgoing(i,j)[0]?.[4]||'入口待核實':'終點')+'</small></span></button>'
 }
 let mag=1,dx=0,dy=0,drag=null
 const plane=el('plane'),sheet=el('sheet')
@@ -314,8 +321,9 @@ function drawMap(){
  b.onclick=()=>el('hint').innerHTML='<strong>'+l+'</strong>　'+msg+'<div>'+step+'</div>'
  sheet.append(b)
  }
- const step=j?'往 '+nameOf(j)+'　'+describeGate(i,j):'已到達 '+nameOf(i)
+ const step=direct&&i===from?'冒險傳送石 → '+stoneLabel():j?'往 '+nameOf(j)+'　'+describeGate(i,j):'已到達 '+nameOf(i)
  el('hint').innerHTML='<strong>'+step+'</strong><div>'+(arrivals.length?'藍點為落地位置。':'')+(j&&exits.length?'紅點為下一站出口。':'')+(arrivals.length===1&&exits.length===1?'虛線只示方向，請沿地形行走。':'')+(i===2207?'筠皓約 (195, 319)。':'')+'</div>'
+ if(direct&&i===from)el('hint').innerHTML='<strong>'+step+'</strong><div>請找 '+db('npc',-2000009800,'冒險傳送石 ↗')+'，位置待核實。右下角的幻境迷城傳石不通往此地。</div>'
  if(arrivals.length===1&&exits.length===1){
  const [,,a,b]=arrivals[0],[x,y]=exits[0]
  sheet.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path id="bearing" d="M${a} ${h-b}L${x} ${h-y}" fill="none" stroke="white" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M${a} ${h-b}L${x} ${h-y}" fill="none" stroke="#ba2116" stroke-width="2.5" stroke-dasharray="7 5" vector-effect="non-scaling-stroke"/></svg>`)
@@ -328,7 +336,7 @@ function drawMap(){
  for(const [,,a,b] of arrivals)pin(a,b,'landing','入','落地點','('+Math.round(a)+', '+Math.round(b)+')')
  if(i===2207)pin(195,319,'quest','!','筠皓','約 (195, 319)')
  const mobs=G[i][2].filter(r=>r[0]==='m'&&spawnPoints[i]?.[r[1]])
- const stone=stoneData[i]
+ const stone=direct&&i===1016?null:stoneData[i]
  el('layers').innerHTML='<select id="mobFilter" aria-label="怪物出沒點">'+(mobs.length?opt('off','隱藏怪物')+opt('all','🟡 全部怪物')+mobs.map(r=>opt(r[1],'Lv.'+r[3]+' '+r[2])).join(''):opt('off','無怪物點位資料'))+'</select><label><input type="checkbox" id="stoneLayer" '+(stonesOn?'checked':'')+'> 傳送石</label>'+(stone?'<button id="stoneCode">複製到石旁路線碼</button>':'')+'<small>出沒參考 · 非即時位置</small>'
  const filter=el('mobFilter')
  filter.value=mobs.length&&dotsOn?'all':'off'
@@ -369,20 +377,27 @@ const db=(type,id,n)=>'<a target="_blank" rel="noopener" href="'+wiki+'db/'+type
 const opt=(v,n)=>'<option value="'+v+'">'+n+'</option>'
 for(const id of ['start','end'])el(id).innerHTML=ids.slice().sort((a,b)=>nameOf(a).localeCompare(nameOf(b),'zh-Hant')).map(i=>opt(i,nameOf(i))).join('')
 el('pick').innerHTML=opt('','選擇任務或物品…')+Object.entries(guides).map(([k,v])=>opt(k,v[0])).join('')
-let from,to,guide,focusId,stage,route
+// Adventure Stone destinations transcribed from the in-game dialogue.
+const adventureLevels={1007:'15–20',1012:'21–26',1003:'27–32',1002:'33–38',2201:'39–44',2206:'51–56',1006:'57–62',1009:'63–68',1084:'69–74',1083:'75–80'}
+const canJump=(a,b)=>a===1016&&Object.hasOwn(adventureLevels,b)
+const stoneLabel=()=> 'Lv.'+adventureLevels[to]+' '+nameOf(to)
+let from,to,guide,focusId,stage,route,byFoot=false,direct=false
 function load(){
  const q=new URLSearchParams(location.search)
  guide=Object.hasOwn(guides,q.get('guide'))?q.get('guide'):''
  stage=guide&&guides[guide][4][+q.get('step')]?+q.get('step'):0
  from=G[+q.get('from')]?+q.get('from'):1016
  to=G[+q.get('to')]?+q.get('to'):guide?guides[guide][4][stage][2]:2207
+ byFoot=q.get('via')==='walk'||(canJump(from,to)&&G[+q.get('map')]&&![from,to].includes(+q.get('map')))
  focusId=G[+q.get('map')]?+q.get('map'):from
  render()
 }
-function show(a,b,k='',i=0,f=a){
+function show(a,b,k='',i=0,f=a,foot=false){
+ byFoot=foot&&canJump(a,b)
  from=a;to=b;guide=k;stage=i;focusId=f
  const q=new URLSearchParams({from,to})
  if(k){q.set('guide',k);q.set('step',i)}
+ if(byFoot)q.set('via','walk')
  if(f!==from)q.set('map',f)
  history.pushState(null,'','?'+q);render()
 }
@@ -405,14 +420,25 @@ function render(){
  el('hits').replaceChildren();el('search').value=''
  el('start').value=from;el('end').value=to;el('pick').value=guide
  document.body.classList.toggle('task',!!guide)
- route=path(from,to)
+ const walkRoute=path(from,to)
+ direct=canJump(from,to)&&!byFoot
+ route=direct?[from,to]:walkRoute
+ const sc=el('shortcut')
+ sc.hidden=!canJump(from,to)
+ sc.innerHTML=sc.hidden?'':'<strong>◆ 冒險傳送石 · 免費直達'+nameOf(to)+'</strong><p>在朝陽城南城區與「冒險傳送石」對話，選擇「<b>'+stoneLabel()+'</b>」。若看不到這一行，按對話框右邊的上下箭頭翻頁。可選地點依角色等級而定。</p><button id="jumpMode" aria-pressed="'+direct+'">傳送石直達</button><button id="footMode" aria-pressed="'+byFoot+'">步行 · '+(walkRoute.length-1)+' 次過圖</button>'
+ if(!sc.hidden){
+ el('jumpMode').onclick=()=>show(from,to,guide,stage)
+ el('footMode').onclick=()=>show(from,to,guide,stage,from,true)
+ }
+ el('walk').hidden=direct
  if(!route.includes(focusId))focusId=from
  el('title').textContent=nameOf(from)+' → '+nameOf(to)
  el('distance').textContent=(route.length===1?'已在目的地':(route.length-1)+' 次過圖')+'　·　上北下南，座標取近似值。點傳送陣查看落地點。'
  el('route').innerHTML=route.map(routeLine).join('');drawMap()
  el('walk').disabled=route.length<2||route.some((i,k)=>k&&(!supported.includes(route[k-1])||outgoing(route[k-1],i)[0]?.[2]==null))
  el('walk').title=el('walk').disabled?'部分路段缺少傳送陣或地圖比對資料，請手動前往':'複製後貼到 Safari 守候的世界地圖欄'
- if(el('walk').disabled&&route.length>1)el('distance').textContent+='　此路線需要手動行走。'
+ if(direct)el('distance').textContent='1 次傳送 · 請手動選擇目的地。按「下一站」查看'+nameOf(to)+'的怪物分布。'
+ else if(el('walk').disabled&&route.length>1)el('distance').textContent+='　此路線需要手動行走。'
  inspect(focusId)
  if(!guide){
  el('steps').innerHTML='<p>點選任務，查看接取順序、材料及每段走法。</p>'+Object.entries(guides).map(([k,v])=>'<div class="step"><button data-guide="'+k+'">'+v[0]+' ↗</button><p>'+v[1]+'</p></div>').join('')
@@ -451,7 +477,7 @@ document.addEventListener('click',e=>{
  if(d.guide){goGuide(d.guide);move('guide')}
  if(d.target){show(from,+d.target);move('pathBox')}
  if(d.from){show(+d.from,to,guide,stage);move('pathBox')}
- if(d.map){show(from,to,guide,stage,+d.map);move('atlas')}
+ if(d.map){show(from,to,guide,stage,+d.map,byFoot);move('atlas')}
  if(d.stage!=null||d.leg!=null){const i=+(d.stage??d.leg);goGuide(guide,i,d.leg!=null?guides[guide][4][i-1][2]:from);move('pathBox')}
 })
 el('start').onchange=e=>show(+e.target.value,to,guide,stage)
@@ -483,7 +509,7 @@ el('search').oninput=e=>{
 el('search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)el('hits').querySelector('button')?.click();if(e.key==='Escape')el('hits').replaceChildren()}
 async function copy(b,s){try{await navigator.clipboard.writeText(s);const old=b.textContent;b.textContent='已複製';setTimeout(()=>b.textContent=old,1300)}catch{prompt('請複製',s)}}
 el('copy').onclick=e=>copy(e.target,route.map((i,k)=>nameOf(i)+'　'+describeGate(i,route[k+1])).join('\n'))
-el('walk').onclick=e=>copy(e.target,'HB2/'+route.join('/'))
+el('walk').onclick=e=>!direct&&copy(e.target,'HB2/'+route.join('/'))
 el('share').onclick=e=>copy(e.target,guide==='clover'?location.href.split('#')[0]+'#guide':location.href)
 window.onpopstate=load;load()
 if(guide==='clover'&&location.hash==='#guide')window.addEventListener('pageshow',()=>requestAnimationFrame(()=>el('guide').scrollIntoView({block:'start',behavior:'instant'})),{once:true})
