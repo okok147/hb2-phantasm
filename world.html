@@ -215,6 +215,12 @@ button:disabled{opacity:.5;cursor:not-allowed}#pathBox .head h2{flex-basis:100%}
 #townReturn button,#buyStone button{font-size:14px;padding:6px 9px}
 #buyStone ol{padding-left:1.4em;line-height:1.65}#buyStone li{margin-bottom:8px}
 #buyStone h3{margin:18px 0 8px;padding-bottom:6px;border-bottom:2px solid}
+#walk[hidden]{display:none!important}
+#townReturn{border-left:4px solid #007460;background:#eef7f4;padding:12px 14px;line-height:1.55}
+#townReturn strong{display:block;color:#005947;font-size:19px}
+#townReturn button{margin:3px 4px 3px 0}
+#townReturn button[aria-pressed=true]{background:#111;color:white}
+#landing{max-width:100%;font-size:16px;margin-bottom:8px}
 </style>
 <header><div id="homeBar"><details id="homeMenu"><summary title="首頁選單" aria-label="首頁選單"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg></summary><div><a href="./">幻境迷城</a><a aria-current="page" href="world.html">世界地圖</a><a href="world.html?guide=mage#guide">幻術師掛機點</a><a href="world.html?guide=fly">任務與裝備</a><a href="https://play.hb2online.com/" target="_blank" rel="noopener">進入遊戲 ↗</a></div></details><script>for(const k of ['click','keydown'])document.addEventListener(k,e=>{const h=document.getElementById('homeMenu');if(e.key==='Escape'||k==='click'&&!h.contains(e.target))h.open=false})</script><div><small>HB2 REBORN　/　非官方攻略</small><h1>世界地圖</h1></div></div><button id="share">複製連結</button></header>
 <div id="find"><input type="search" id="search" aria-label="搜尋地圖、怪物、NPC、任務或物品" placeholder="地圖、怪物、NPC、任務或裝備…" autocomplete="off"><div id="hits"></div></div>
@@ -266,7 +272,6 @@ function path(a,b){
 function outgoing(i,j){return gates[i+'-'+j]||[]}
 function describeGate(i,j,detail=false){
  if(j==null)return '抵達終點'
- if(direct&&i===from&&j===to)return '冒險傳送石 → '+stoneLabel()+'（免費）'
  const choices=outgoing(i,j)
  if(!choices.length)return '入口待核實'
  return choices.map(([x,y,a,b,dir,hint])=>dir+' ('+Math.round(x)+', '+Math.round(y)+')'+(hint?' · '+hint:detail?' → 落地 ('+Math.round(a)+', '+Math.round(b)+')':'')).join(detail?'<br>':' ／ ')
@@ -274,7 +279,7 @@ function describeGate(i,j,detail=false){
 const files={"1001": "1001-1ed7b943.webp", "1002": "1002-d3e8d5f0.webp", "1003": "1003-c1376930.webp", "1004": "1004-6b1b127f.webp", "1007": "1007-59d48b17.webp", "1011": "1011-56ddd358.webp", "1012": "1012-f749c833.webp", "1016": "1016-14598b97.webp", "1021": "1021-bae5a3da.webp", "1025": "1025-1419cea2.webp", "1080": "1080-81c67a6d.webp", "1081": "1081-8fef442f.webp", "1082": "1082-9a2ad617.webp", "2101": "2101-6ce9ca14.webp", "2102": "2102-f9442bf3.webp", "2103": "2103-4a780964.webp", "2104": "2104-cdef5f1e.webp", "2105": "2105-710e5b98.webp", "2106": "2106-44a21b99.webp", "2201": "2201-18e92768.webp", "2202": "2202-45d1ea45.webp", "2205": "2205-4286236a.webp", "2206": "2206-33476d38.webp", "3000": "3000-d4146a9e.webp", "1005": "1005-1cb8a5a9.webp", "1006": "1006-132a8a1b.webp", "1008": "1008-f4745ef9.webp", "1009": "1009-531673bf.webp", "1010": "1010-1e01fdae.webp", "1019": "1019-39c1d139.webp", "1028": "1028-7a4bbd35.webp", "1030": "1030-536279a9.webp", "1031": "1031-f50fa2ea.webp", "1038": "1038-c6cd288c.webp", "1083": "1083-7f5f8ee3.webp", "1084": "1084-d1df23b7.webp", "1411": "1411-041d9ee6.webp", "1412": "1412-4933a283.webp", "1415": "1415-8bb41603.webp", "1416": "1416-a8e95d6d.webp", "1419": "1419-633ebe99.webp", "1420": "1420-1b13fdb0.webp", "1421": "1421-7c1a880d.webp", "1422": "1422-4c778307.webp", "1423": "1423-9ba21990.webp", "1426": "1426-aee4034c.webp", "1427": "1427-552401e9.webp", "1428": "1428-ee32258a.webp", "1431": "1431-1685882f.webp", "1432": "1432-d4ce4275.webp", "1435": "1435-d7f7a913.webp", "1436": "1436-3cb21933.webp", "1437": "1437-3c7e3542.webp", "1438": "1438-180bed03.webp", "1439": "1439-c597d242.webp", "1517": "1517-599da7ea.webp", "1518": "1518-cc7784de.webp", "1519": "1519-bbd60eee.webp", "1520": "1520-04da8bf1.webp", "2203": "2203-d7e5c7c0.webp", "2204": "2204-193e9daf.webp", "2207": "2207-70be2684.webp", "31024": "31024-c0319950.webp"}
 function routeLine(i,k){
  const j=route[k+1]
- return '<button data-map="'+i+'" class="'+(i===focusId?'current':'')+'"><b>'+(k+1)+'</b><span>'+nameOf(i)+'<small>'+(j?direct?'冒險傳送石':outgoing(i,j)[0]?.[4]||'入口待核實':'終點')+'</small></span></button>'
+ return '<button data-map="'+i+'" class="'+(i===focusId?'current':'')+'"><b>'+(k+1)+'</b><span>'+nameOf(i)+'<small>'+(j?outgoing(i,j)[0]?.[4]||'入口待核實':'終點')+'</small></span></button>'
 }
 let mag=1,dx=0,dy=0,drag=null
 const plane=el('plane'),sheet=el('sheet')
@@ -333,9 +338,8 @@ function drawMap(){
  b.onclick=()=>el('hint').innerHTML='<strong>'+l+'</strong>　'+msg+'<div>'+step+'</div>'
  sheet.append(b)
  }
- const step=direct&&i===from?'冒險傳送石 → '+stoneLabel():j?'往 '+nameOf(j)+'　'+describeGate(i,j):'已到達 '+nameOf(i)
+ const step=j?'往 '+nameOf(j)+'　'+describeGate(i,j):'已到達 '+nameOf(i)
  el('hint').innerHTML='<strong>'+step+'</strong><div>'+(arrivals.length?'藍點為落地位置。':'')+(j&&exits.length?'紅點為下一站出口。':'')+(arrivals.length===1&&exits.length===1?'虛線只示方向，請沿地形行走。':'')+(i===2207?'筠皓約 (195, 319)。':'')+'</div>'
- if(direct&&i===from)el('hint').innerHTML='<strong>'+step+'</strong><div>請找 '+db('npc',-2000009800,'冒險傳送石 ↗')+'，位置待核實。右下角的幻境迷城傳石不通往此地。</div>'
  if(arrivals.length===1&&exits.length===1){
  const [,,a,b]=arrivals[0],[x,y]=exits[0]
  sheet.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><path id="bearing" d="M${a} ${h-b}L${x} ${h-y}" fill="none" stroke="white" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M${a} ${h-b}L${x} ${h-y}" fill="none" stroke="#ba2116" stroke-width="2.5" stroke-dasharray="7 5" vector-effect="non-scaling-stroke"/></svg>`)
@@ -397,25 +401,33 @@ for(const id of ['start','end'])el(id).innerHTML=ids.slice().sort((a,b)=>nameOf(
 el('pick').innerHTML=opt('','選擇任務或物品…')+Object.entries(guides).map(([k,v])=>opt(k,v[0])).join('')
 // Adventure Stone destinations transcribed from the in-game dialogue.
 const adventureLevels={1007:'15–20',1012:'21–26',1003:'27–32',1002:'33–38',2201:'39–44',2206:'51–56',1006:'57–62',1009:'63–68',1084:'69–74',1083:'75–80'}
-const canJump=(a,b)=>a===1016&&Object.hasOwn(adventureLevels,b)
-const stoneLabel=()=> 'Lv.'+adventureLevels[to]+' '+nameOf(to)
-let from,to,guide,focusId,stage,route,byFoot=false,direct=false
+function transfers(a,b,walking){
+ if(a===b)return []
+ if(b===1016&&Object.hasOwn(adventureLevels,a))return [[1016]]
+ if(a!==1016)return []
+ return Object.keys(adventureLevels).map(id=>path(+id,b))
+ .filter(p=>p.length&&!p.includes(a)&&(p.length===1||p.length<walking.length-1))
+ .sort((x,y)=>x.length-y.length)
+}
+const stoneLabel=id=>'Lv.'+adventureLevels[id]+' '+nameOf(id)
+let from,to,guide,focusId,stage,route,byFoot=false,direct=false,transferText=''
 function load(){
  const q=new URLSearchParams(location.search)
  guide=Object.hasOwn(guides,q.get('guide'))?q.get('guide'):''
  stage=guide&&guides[guide][4][+q.get('step')]?+q.get('step'):0
  from=G[+q.get('from')]?+q.get('from'):1016
  to=G[+q.get('to')]?+q.get('to'):guide?guides[guide][4][stage][2]:2207
- byFoot=q.get('via')==='walk'||(canJump(from,to)&&G[+q.get('map')]&&![from,to].includes(+q.get('map')))
+ byFoot=q.get('via')==='walk'
  focusId=G[+q.get('map')]?+q.get('map'):from
  render()
 }
-function show(a,b,k='',i=0,f=a,foot=false){
- byFoot=foot&&canJump(a,b)
+function show(a,b,k='',i=0,f=a,foot=false,landing=0){
+ byFoot=foot
  from=a;to=b;guide=k;stage=i;focusId=f
  const q=new URLSearchParams({from,to})
  if(k){q.set('guide',k);q.set('step',i)}
  if(byFoot)q.set('via','walk')
+ if(landing)q.set('stone',landing)
  if(f!==from)q.set('map',f)
  history.pushState(null,'','?'+q);render()
 }
@@ -439,28 +451,46 @@ function render(){
  el('start').value=from;el('end').value=to;el('pick').value=guide
  document.body.classList.toggle('task',!!guide)
  const walkRoute=path(from,to)
- direct=canJump(from,to)&&!byFoot
- route=direct?[from,to]:walkRoute
- const back=el('townReturn')
- back.hidden=from!==2206||to!==1016
- back.innerHTML=back.hidden?'':'<h3>奇蹤之地怎麼回城？</h3><p><b>有朝陽城傳送石</b>　打開背包使用 1 顆，立即回城。</p><p><b>有回城符</b>　復活點在朝陽城或尚未登記才適用。脫戰 10 秒後使用，站定 3 秒。</p><p><b>沒有道具</b>　下方是步行路線，共 '+(walkRoute.length-1)+' 次過圖。冒險傳送石無法原路返回。</p><button data-guide="townstone">下次回城去哪買？</button> <button id="seeWalk">看步行路線 ↓</button>'
- if(!back.hidden)el('seeWalk').onclick=()=>move('atlas')
- const sc=el('shortcut')
- sc.hidden=!canJump(from,to)
- sc.innerHTML=sc.hidden?'':'<strong>◆ 冒險傳送石 · 免費直達'+nameOf(to)+'</strong><p>在朝陽城南城區與「冒險傳送石」對話，選擇「<b>'+stoneLabel()+'</b>」。若看不到這一行，按對話框右邊的上下箭頭翻頁。可選地點依角色等級而定。</p><button id="jumpMode" aria-pressed="'+direct+'">傳送石直達</button><button id="footMode" aria-pressed="'+byFoot+'">步行 · '+(walkRoute.length-1)+' 次過圖</button>'
- if(!sc.hidden){
- el('jumpMode').onclick=()=>show(from,to,guide,stage)
- el('footMode').onclick=()=>show(from,to,guide,stage,from,true)
+ const options=transfers(from,to,walkRoute)
+ const requested=+new URLSearchParams(location.search).get('stone')
+ const plan=options.find(p=>p[0]===requested)||options[0]
+ const back=to===1016
+ direct=!!plan&&!byFoot
+ route=direct?plan:walkRoute
+ transferText=''
+ const sc=el('shortcut'),ret=el('townReturn')
+ sc.hidden=!plan||back;ret.hidden=!plan||!back
+ sc.replaceChildren();ret.replaceChildren()
+ if(plan){
+ const box=back?ret:sc
+ const label=back?'朝陽城傳送石':plan.length===1?'傳送石直達':'傳送石轉乘'
+ let details=''
+ if(direct&&back){
+ transferText=nameOf(from)+' → 背包使用朝陽城傳送石 ×1 → '+nameOf(to)
+ details='<strong>'+transferText+'</strong><p>沒有石頭？復活點在朝陽城或未登記時，可脫戰 10 秒後使用回城符，站定 3 秒。冒險傳送石只供去程。</p><button data-guide="townstone">哪裡買傳送石？</button>'
+ }else if(direct){
+ transferText=nameOf(from)+' → 冒險傳送石 → '+stoneLabel(plan[0])+'（免費，依角色等級開放）'
+ details='<strong>冒險傳送石 → '+stoneLabel(plan[0])+'</strong>'+
+ (plan.length>1?'<p><b>落地後走 '+describeGate(plan[0],plan[1])+' → '+nameOf(plan[1])+'</b></p>':'')+
+ '<p>在朝陽城南城區找 '+db('npc',-2000009800,'冒險傳送石 ↗')+'，用對話框右側箭頭翻頁。免費傳送，依角色等級開放。</p>'
+ if(options.length>1)details+='<label>可選落點 <select id="landing">'+options.map(p=>opt(p[0],stoneLabel(p[0])+' · '+(p.length===1?'直達':'再走 '+(p.length-1)+' 站'))).join('')+'</select></label><br>'
+ }
+ box.innerHTML=details+'<button id="jumpMode" aria-pressed="'+direct+'">'+label+'</button><button id="footMode" aria-pressed="'+byFoot+'">全程步行 · '+(walkRoute.length-1)+' 次過圖</button>'
+ if(el('landing')){
+ el('landing').value=plan[0]
+ el('landing').onchange=e=>show(from,to,guide,stage,from,false,+e.target.value)
+ }
+ el('jumpMode').onclick=()=>show(from,to,guide,stage,from,false,back?0:plan[0])
+ el('footMode').onclick=()=>show(from,to,guide,stage,from,true,back?0:plan[0])
  }
  el('walk').hidden=direct
- if(!route.includes(focusId))focusId=from
+ if(!route.includes(focusId))focusId=route[0]||from
  el('title').textContent=nameOf(from)+' → '+nameOf(to)
- el('distance').textContent=(route.length===1?'已在目的地':(route.length-1)+' 次過圖')+'　·　上北下南，座標取近似值。點傳送陣查看落地點。'
+ el('distance').textContent=direct?'1 次傳送'+(route.length>1?' ＋ '+(route.length-1)+' 次步行過圖':'直達')+'　·　下方從落地地圖開始':(route.length===1?'已在目的地':(route.length-1)+' 次過圖')+'　·　上北下南，座標取近似值。點傳送陣查看落地點。'
  el('route').innerHTML=route.map(routeLine).join('');drawMap()
- el('walk').disabled=route.length<2||route.some((i,k)=>k&&(!supported.includes(route[k-1])||outgoing(route[k-1],i)[0]?.[2]==null))
+ el('walk').disabled=direct||route.length<2||route.some((i,k)=>k&&(!supported.includes(route[k-1])||outgoing(route[k-1],i)[0]?.[2]==null))
  el('walk').title=el('walk').disabled?'部分路段缺少傳送陣或地圖比對資料，請手動前往':'複製後貼到 Safari 守候的世界地圖欄'
- if(direct)el('distance').textContent='1 次傳送 · 請手動選擇目的地。按「下一站」查看'+nameOf(to)+'的怪物分布。'
- else if(el('walk').disabled&&route.length>1)el('distance').textContent+='　此路線需要手動行走。'
+ if(!direct&&el('walk').disabled&&route.length>1)el('distance').textContent+='　此路線需要手動行走。'
  inspect(focusId)
  if(!guide){
  el('steps').innerHTML='<p>點選任務，查看接取順序、材料及每段走法。</p>'+Object.entries(guides).map(([k,v])=>'<div class="step"><button data-guide="'+k+'">'+v[0]+' ↗</button><p>'+v[1]+'</p></div>').join('')
@@ -522,7 +552,8 @@ document.addEventListener('click',e=>{
  if(d.guide){goGuide(d.guide);move('guide')}
  if(d.target){show(from,+d.target);move('pathBox')}
  if(d.from){show(+d.from,to,guide,stage);move('pathBox')}
- if(d.map){show(from,to,guide,stage,+d.map,byFoot);move('atlas')}
+ if(d.map){show(from,to,guide,stage,+d.map,byFoot,direct&&from===1016?route[0]:0);move('atlas')}
+ if(guide==="townstone"&&d.stage!=null){show(from,1016,guide,0,from,true);move("pathBox");return}
  if(d.stage!=null||d.leg!=null){const i=+(d.stage??d.leg);goGuide(guide,i,d.leg!=null?guides[guide][4][i-1][2]:from);move('pathBox')}
 })
 el('start').onchange=e=>show(+e.target.value,to,guide,stage)
@@ -553,9 +584,9 @@ el('search').oninput=e=>{
 }
 el('search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)el('hits').querySelector('button')?.click();if(e.key==='Escape')el('hits').replaceChildren()}
 async function copy(b,s){try{await navigator.clipboard.writeText(s);const old=b.textContent;b.textContent='已複製';setTimeout(()=>b.textContent=old,1300)}catch{prompt('請複製',s)}}
-el('copy').onclick=e=>copy(e.target,(from===2206&&to===1016?'朝陽城傳送石 ×1 可立即回城。回城符需復活點在朝陽城或未登記。\n步行路線\n':'')+route.map((i,k)=>nameOf(i)+'　'+describeGate(i,route[k+1])).join('\n'))
+el('copy').onclick=e=>copy(e.target,[transferText,...(direct&&route.length===1?[]:route.map((i,k)=>nameOf(i)+'　'+describeGate(i,route[k+1])))].filter(Boolean).join('\n'))
 el('walk').onclick=e=>!direct&&copy(e.target,'HB2/'+route.join('/'))
-el('share').onclick=e=>copy(e.target,(['clover','townstone'].includes(guide)||(guide==='mage'&&focusId!==2103))?location.href.split('#')[0]+'#guide':location.href)
+el('share').onclick=e=>copy(e.target,!byFoot&&(['clover','townstone'].includes(guide)||(guide==='mage'&&focusId!==2103))?location.href.split('#')[0]+'#guide':location.href)
 window.onpopstate=load;load()
 if(['mage','clover','townstone'].includes(guide)&&location.hash==='#guide')window.addEventListener('pageshow',()=>requestAnimationFrame(()=>el('guide').scrollIntoView({block:'start',behavior:'instant'})),{once:true})
 </script></html>
