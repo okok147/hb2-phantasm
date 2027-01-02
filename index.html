@@ -74,7 +74,17 @@ article .bossClock.running,#clocks .due{background:black;color:white}
 .sourceNote{font-size:14px;margin:10px 2%}
 .sourceNote a{text-decoration:underline}
 </style>
-<header><div><small>HB2 REBORN　/　非官方攻略</small><h1>幻境迷城　路線與掉落</h1></div><div class="legend"><b class="p3">紅框 ＋3 層</b><b class="p1">藍框 ＋1 層</b> <i class="mode act">主</i>主動攻擊　<i class="mode">被</i>被動攻擊</div></header>
+<style>
+#homeBar{display:flex;align-items:center;gap:12px}
+#homeMenu{display:inline-block;position:relative;padding:0;background:white;border:0;margin:0;font:700 16px/1.4 system-ui}
+#homeMenu summary{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:1.5px solid #111;cursor:pointer;list-style:none;color:#111;background:#fff;padding:0}
+#homeMenu summary::-webkit-details-marker{display:none}
+#homeMenu[open] summary,#homeMenu summary:hover{color:white;background:#111}
+#homeMenu div{position:absolute;z-index:100;top:46px;left:0;width:188px;background:white;border:2px solid #111;box-shadow:4px 4px #1113}
+#homeMenu a{padding:12px;display:block;text-decoration:none;color:#111;font-weight:700}
+#homeMenu a:hover,#homeMenu a[aria-current]{color:white;background:#111}
+@media(max-width:530px){#homeBar{gap:8px}#homeBar h1{font-size:clamp(17px,5vw,24px)}#homeBar small{font-size:11px}}
+</style><header><div id="homeBar"><details id="homeMenu"><summary title="首頁選單" aria-label="首頁選單"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg></summary><div><a aria-current="page" href="./">幻境迷城</a><a href="world.html">世界地圖</a><a href="world.html?guide=fly">任務與裝備</a><a href="https://play.hb2online.com/" target="_blank" rel="noopener">進入遊戲 ↗</a></div></details><script>for(const k of ['click','keydown'])document.addEventListener(k,e=>{const h=document.getElementById('homeMenu');if(e.key==='Escape'||k==='click'&&!h.contains(e.target))h.open=false})</script><div><small>HB2 REBORN　/　非官方攻略</small><h1>幻境迷城　路線與掉落</h1></div></div><div class="legend"><b class="p3">紅框 ＋3 層</b><b class="p1">藍框 ＋1 層</b> <i class="mode act">主</i>主動攻擊　<i class="mode">被</i>被動攻擊</div></header>
 <nav><div id="pin" hidden><button id="unpin" title="取消起點"></button><select id="egg" aria-label="所在蛋區" hidden><option value="">選蛋區</option><option value="1">蛋1</option><option value="2">蛋2</option><option value="3">蛋3</option><option value="4">蛋4</option><option value="5">蛋5</option></select></div><input type="search" id="q" aria-label="搜尋" placeholder="搜尋怪物、技能、路線，如 15 to 13"><input type="search" id="item" list="items" autocomplete="off" aria-label="篩選掉落物品" placeholder="篩選物品或技能"><select id="floor" aria-label="樓層"><option value="">所有樓層</option></select><select id="room" aria-label="房間"><option value="">所有房間</option><option value="0">左下</option><option value="1">右下</option><option value="2">右上</option><option value="m">不含首領房</option><option value="b">只看首領房</option></select><button id="clear">重設</button><button id="share" type="button">複製連結</button><span id="count"></span><div id="clocks" aria-label="首領倒數，按樓層查看，按 × 清除"></div></nav><datalist id="items"></datalist><div id="status" role="status"></div>
 <details><summary>自訂起點與終點 · 樓層或怪物</summary><label>從<select id="start"></select></label><label>到<select id="end"></select></label><button id="go">查路線</button><div id="steps"></div>可輸入「血飛魟 到 咒術蛙」或「14 to 16」。1F 的五張地圖有相同怪物，請先確認蛋區。</details><div class="skillbar"><b>玩家技能掉落</b><button data-job="全部技能">全部</button><button data-job="幻術師技能">幻術師</button><button data-job="仙法師技能">仙法師</button><button data-job="治療師技能">治療師</button><button data-job="戰士技能">戰士</button><button data-job="射手技能">射手</button><button data-job="盜賊技能">盜賊</button></div><div class="sourceNote"><b>掉落率 %</b> 及 HP、EXP、金幣來自 <a href="https://holybeast.online/wiki/monsters?origin=hbo2&amp;zone_en=Phantasmal%20Castle" target="_blank" rel="noopener">Holy Beast Online 封測服</a>。每次擊殺的基礎機率，未計活動加成，Reborn 實際數值可能不同。未列 ≠ 0%。</div><main></main><footer>掉落表 2026.12.30 · 技能資料 2027.01.01。技能等級為角色需求。怪物招式參考 <a href="https://holybeast.online/wiki/mechanics/mechanics-monsters" target="_blank" rel="noopener">Holy Beast Online 封測服</a>，與 Reborn 可能有差異。圖鑑未列明不代表怪物不會施法。謎之寶箱的 Status 屬開箱效果。個人實測只保留在此瀏覽器。<br>31F 左上門（168, 394）通往裏城大廳。主動／被動依玩家整理，未實測。<br>依各房主要怪物列出掉落，同一稀有度的同名項目已合併。稀有度不代表確切機率。　<a href="https://wiki.hb2online.com/guides/phantasm-castle-route/">HB2 Wiki</a>　/　GatewayArea　/　rebornmonster</footer>
 <script>
@@ -94,7 +104,7 @@ $('#end').value='16';
 $('#go').onclick=()=>{
  pinned=null;
  $('#q').value=($('#start').value==='0'?'大廳':$('#start').value)+' to '+$('#end').value;
- $('#item').value=$('#floor').value=$('#room').value='';$('details').open=false;update();
+ $('#item').value=$('#floor').value=$('#room').value='';$('#status + details').open=false;update();
 };
 const eggTable="<div class=\"eggs\"><b>所在分區</b><b>↙ 左下</b><b>↘ 右下</b><b>↗ 右上</b><span>大廳</span><span class=\"e-1\">蛋4</span><span class=\"e-4\">蛋1</span><span class=\"e-2\">蛋3</span><span>1F 蛋1</span><span class=\"e0\">蛋5</span><span class=\"e-1\">蛋4</span><span class=\"e-3\">蛋2</span><span>1F 蛋2</span><span class=\"e-5\">大廳</span><span class=\"e-2\">蛋3</span><span class=\"e0\">蛋5</span><span>1F 蛋3</span><span class=\"e-1\">蛋4</span><span class=\"e-4\">蛋1</span><span class=\"e1\">+1　2F</span><span>1F 蛋4</span><span class=\"e-3\">蛋2</span><span class=\"e2\">+2　3F</span><span class=\"e0\">蛋5</span><span>1F 蛋5</span><span class=\"e3\">+3　4F</span><span class=\"e-5\">大廳</span><span class=\"e-2\">蛋3</span></div>";
 const places=['↙ 左下','↘ 右下','↗ 右上','首領房'];
@@ -321,7 +331,7 @@ each('nav input,nav select',e=>e.oninput=()=>{
  update();
 });
 $('#unpin').onclick=()=>{const a=document.querySelector('[aria-pressed=true]');pinned=null;$('#start').value='0';update(a)};
-$('#clear').onclick=()=>{pinned=null;each('nav input,nav select',e=>e.value='');$('#start').value='0';$('#end').value='16';$('details').open=false;update()};
+$('#clear').onclick=()=>{pinned=null;each('nav input,nav select',e=>e.value='');$('#start').value='0';$('#end').value='16';$('#status + details').open=false;update()};
 let timer;
 async function copyText(link,message){
  try{await navigator.clipboard.writeText(link)}
