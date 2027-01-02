@@ -221,10 +221,26 @@ button:disabled{opacity:.5;cursor:not-allowed}#pathBox .head h2{flex-basis:100%}
 #townReturn button{margin:3px 4px 3px 0}
 #townReturn button[aria-pressed=true]{background:#111;color:white}
 #landing{max-width:100%;font-size:16px;margin-bottom:8px}
+#controls{position:sticky;top:0;z-index:6;background:white;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center;padding:8px 0;margin:0;gap:8px}
+#controls label{border:1px solid;display:block;min-width:0;padding:4px 10px;font-size:12px;letter-spacing:.06em;cursor:text}
+#controls label:focus-within{box-shadow:inset 0 0 0 1px}
+#controls input{display:block;padding:0;width:100%;font-size:18px;font-weight:700;min-height:30px;border:0;outline:none}
+#swap{font-size:23px;padding:0;border-radius:50%}
+#places{position:absolute;top:calc(100% - 8px);width:calc(50% - 30px);max-height:min(42vh,360px);overflow:auto;overscroll-behavior:contain;background:white;box-shadow:0 6px 16px #0002}
+#places.end{right:0}#places.start{left:0}
+#places button{width:100%;border-top:0;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left}
+#places span{font-weight:400;font-size:13px}
+#places [aria-selected=true]{color:white;background:#111}
+#places p{padding:12px;border:1px solid}
+#find{position:sticky;top:75px;padding:0 0 10px;margin-bottom:10px}
+#find input{border:1px solid #777;font-size:16px}
+#pathBox,#info,#guide,#atlas{scroll-margin-top:136px}
+@media(max-width:640px){#places{width:100%}#controls{gap:4px;grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr)}#controls label{padding:4px 5px}#controls input{font-size:16px}#swap{min-height:36px;font-size:20px}}
 </style>
 <header><div id="homeBar"><details id="homeMenu"><summary title="首頁選單" aria-label="首頁選單"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg></summary><div><a href="./">幻境迷城</a><a aria-current="page" href="world.html">世界地圖</a><a href="world.html?guide=mage#guide">幻術師掛機點</a><a href="world.html?guide=fly">任務與裝備</a><a href="https://play.hb2online.com/" target="_blank" rel="noopener">進入遊戲 ↗</a></div></details><script>for(const k of ['click','keydown'])document.addEventListener(k,e=>{const h=document.getElementById('homeMenu');if(e.key==='Escape'||k==='click'&&!h.contains(e.target))h.open=false})</script><div><small>HB2 REBORN　/　非官方攻略</small><h1>世界地圖</h1></div></div><button id="share">複製連結</button></header>
-<div id="find"><input type="search" id="search" aria-label="搜尋地圖、怪物、NPC、任務或物品" placeholder="朝陽城 to 不戮堡、怪物、NPC、物品…" autocomplete="off"><div id="hits"></div></div>
-<div id="controls"><label>起點<select id="start"></select></label><button id="swap" aria-label="交換起點與終點">⇄</button><label>終點<select id="end"></select></label></div>
+<div id="controls"><label>起點 FROM<input id="start" type="text" placeholder="地圖、怪物、NPC" autocomplete="off" enterkeyhint="next" role="combobox" aria-autocomplete="list" aria-controls="places" aria-expanded="false"></label><button id="swap" aria-label="交換起點與終點">⇄</button><label>終點 TO<input id="end" type="text" placeholder="地圖、怪物、NPC" autocomplete="off" enterkeyhint="go" role="combobox" aria-autocomplete="list" aria-controls="places" aria-expanded="false"></label><div id="places" role="listbox" aria-label="地點建議"></div></div>
+<div id="find"><input type="search" id="search" aria-label="搜尋地圖、怪物、NPC、任務或物品" placeholder="搜尋任務、物品、怪物或輸入「朝陽城 to 不戮堡」" autocomplete="off"><div id="hits"></div></div>
+
 <div class="chips"><button class="solid" data-guide="fly">免費飛行法寶任務</button><button data-guide="mage">幻術師掛機點</button><button data-guide="townstone">朝陽城傳送石</button><button data-guide="clover">防爆草</button><button data-target="2207">不戮堡</button><button data-target="1031">虎族邦城</button><button data-target="1084">乘風之村</button><button data-guide="staff">霞雲法杖三式</button><button data-guide="awake">覺醒前置</button></div>
 <div id="layout"><section id="pathBox"><div class="head"><h2 id="title"></h2><button id="copy">複製路線</button><button id="walk">複製守候路線碼</button></div><div id="shortcut" hidden></div><div id="townReturn" hidden></div><p id="distance"></p><div id="atlas"><div id="atlasMain"><div id="atlasBar"></div><div id="plane"><div id="sheet"></div><div class="north">N<br><b>↑</b></div><div id="zoom"><button data-z="-0.5">−</button><button data-z="0">重設</button><button data-z="0.5">＋</button></div><div class="key" id="source"></div></div><div id="layers"></div><div id="hint" aria-live="polite"></div></div><aside id="rail"><h3>沿途地圖</h3><div id="route"></div></aside></div></section><div id="below"><section id="info"></section>
 <section id="guide"><h2>任務與裝備</h2><select id="pick" aria-label="選擇任務或裝備"></select><details><summary style="cursor:pointer;font-weight:bold">幻境迷城掉落物品</summary><select id="drop" aria-label="選擇迷城掉落物品"></select></details><div id="steps"></div></section></div>
@@ -309,6 +325,7 @@ function drawMap(){
  const i=focusId,k=route.indexOf(i),j=route[k+1],prev=route[k-1], [,w,h]=zones[i]
  const btn=(a,t)=>'<button '+(a?'data-map="'+a+'"':'disabled')+'>'+t+'</button>'
  el('atlasBar').innerHTML='<span class="count">'+(k+1)+' / '+route.length+'</span><strong>'+nameOf(i)+'</strong><div class="actions">'+btn(prev,'← 上一站')+btn(j,'下一站 →')+'</div>'
+ el('atlasBar').querySelectorAll('button').forEach((b,k)=>{b.title=k?'鍵盤 → 下一站':'鍵盤 ← 上一站';b.setAttribute('aria-keyshortcuts',k?'ArrowRight':'ArrowLeft')})
  mag=1;dx=dy=0;sheet.replaceChildren();fit()
  const src=el('source')
  src.textContent='座標示意圖 · '+w+' × '+h
@@ -402,7 +419,6 @@ function drawMap(){
 }
 const db=(type,id,n)=>'<a target="_blank" rel="noopener" href="'+wiki+'db/'+type+'/'+id+'.html">'+n+'</a>'
 const opt=(v,n)=>'<option value="'+v+'">'+n+'</option>'
-for(const id of ['start','end'])el(id).innerHTML=ids.slice().sort((a,b)=>nameOf(a).localeCompare(nameOf(b),'zh-Hant')).map(i=>opt(i,nameOf(i))).join('')
 el('pick').innerHTML=opt('','選擇任務或物品…')+Object.entries(guides).map(([k,v])=>opt(k,v[0])).join('')
 // Adventure Stone destinations transcribed from the in-game dialogue.
 const adventureLevels={1007:'15–20',1012:'21–26',1003:'27–32',1002:'33–38',2201:'39–44',2206:'51–56',1006:'57–62',1009:'63–68',1084:'69–74',1083:'75–80'}
@@ -457,7 +473,7 @@ function inspect(i){
 }
 function render(){
  el('hits').replaceChildren();el('search').value=''
- el('start').value=from;el('end').value=to;el('pick').value=guide
+ closePlaces();el('pick').value=guide
  document.body.classList.toggle('task',!!guide)
  const walkRoute=path(from,to)
  const options=transfers(from,to,walkRoute)
@@ -565,8 +581,6 @@ document.addEventListener('click',e=>{
  if(guide==="townstone"&&d.stage!=null){show(from,1016,guide,0,from,true);move("pathBox");return}
  if(d.stage!=null||d.leg!=null){const i=+(d.stage??d.leg);goGuide(guide,i,d.leg!=null?guides[guide][4][i-1][2]:from);move('pathBox')}
 })
-el('start').onchange=e=>show(+e.target.value,to,guide,stage)
-el('end').onchange=e=>{show(from,+e.target.value);move('pathBox')}
 el('swap').onclick=()=>show(to,from)
 el('pick').onchange=e=>{const k=e.target.value;k?goGuide(k):show(from,to);if(['clover','mage','townstone'].includes(k))move('guide')}
 const drops=["Lv60仙法專精祕笈福袋", "Lv60射手專精祕笈福袋", "Lv60幻術專精祕笈福袋", "Lv60戰士專精祕笈福袋", "Lv60治療專精祕笈福袋", "Lv60盜賊專精祕笈福袋", "Lv75仙法專精祕笈福袋", "Lv75射手專精祕笈福袋", "Lv75幻術專精祕笈福袋", "Lv75戰士專精祕笈福袋", "Lv75治療專精祕笈福袋", "Lv75盜賊專精祕笈福袋", "Lv90仙法專精祕笈福袋", "Lv90射手專精祕笈福袋", "Lv90幻術專精祕笈福袋", "Lv90戰士專精祕笈福袋", "Lv90治療專精祕笈福袋", "Lv90盜賊專精祕笈福袋", "三眼槍", "三級攻擊水晶", "三級爆擊猛攻玉", "三級爆擊神威玉碎片", "三級爆擊符石", "三級生命之石", "三級魔力之石", "三級魔攻水晶", "三級魔爆猛攻玉", "三級魔爆神威玉碎片", "三級魔爆符石", "三級魔防水晶", "不壞之盔", "不壞巨盾", "不壞戰靴", "不壞護手", "不壞鎧甲", "不老葉", "中級傷藥", "中級平血液", "中級祕藥", "中級解毒劑", "九轉歸元杵", "二級攻擊水晶", "二級智慧水晶", "二級爆擊神威玉", "二級爆擊符石", "二級生命之石", "二級魔力之石", "二級魔攻水晶", "二級魔爆神威玉", "二級魔爆符石", "二級魔防水晶", "伏羲圈", "佛屠杖", "元咒劍", "元素抗性石", "光明抗性石", "冰風石", "冽羽棉褲", "冽羽法袍", "冽羽護手", "凌水刀", "刃綱鱗盔", "刃綱鱗褲", "刃綱鱗護手", "初級傷藥", "初級平血液", "初級攻擊水晶", "初級爆擊符石", "初級生命之石", "初級祕藥", "初級魔力之石", "初級魔攻水晶", "初級魔防水晶", "初階武器核心", "初階防具核心", "初階飾品核心", "刺客戰甲", "刺陀刀", "削雷斧", "剛盾皮甲", "剛盾皮褲", "剛盾羽帽", "剛盾護手", "反光碎片", "古石板", "名匠咒鏈鞋", "名匠木刺槍", "名匠百落棍", "名匠裂宇圈", "吞骨匕首", "咒鏈棉褲", "咒鏈法帽", "哞武盔", "哞武褲甲", "哞武護手", "哞武鎧甲", "哞武鞋", "嘯風斧", "四神弩", "四級生命之石碎片", "地咒棉褲", "地咒法袍", "地拓劍", "地獄火", "墨刀", "墬晨棍", "墮紅杖", "夜襲鞋", "夜襲額帶", "天獸盔", "天獸褲甲", "天獸護手", "天獸鎧甲", "天獸鞋", "太昊之讚", "奇境耳環", "奇麟盔", "奇麟盾", "奇麟褲甲", "奇麟護手", "奇麟鎧甲", "奇麟鞋", "奼紫之盔", "奼紫圍巾", "奼紫戰靴", "奼紫褲甲", "奼紫護手", "奼紫鎧甲", "妖光棉褲", "妖光法帽", "妖光法袍", "妖光護手", "妖光鞋", "妖精石", "宮河錘", "寒鐵箭", "寶蠻匕首", "尋天劍", "巨獸牙", "巨蟒護腿", "巨蟒鎧", "巨蟒靴", "巨鷲弓", "巫伏杵", "帝龍冠一式碎片", "帝龍冠三式碎片", "帝龍冠二式碎片", "帝龍冠五式碎片", "帝龍冠六式碎片", "帝龍冠四式碎片", "帝龍刀一式碎片", "帝龍刺三式碎片", "帝龍刺二式碎片", "帝龍刺五式碎片", "帝龍刺四式碎片", "帝龍劍一式碎片", "帝龍劍三式碎片", "帝龍劍三式鍛造配方", "帝龍劍二式碎片", "帝龍劍五式碎片", "帝龍劍四式碎片", "帝龍大刀一式碎片", "帝龍大刀三式碎片", "帝龍大刀三式鍛造配方", "帝龍大刀二式碎片", "帝龍大刀五式碎片", "帝龍大刀四式碎片", "帝龍弓一式碎片", "帝龍弓三式碎片", "帝龍弓二式碎片", "帝龍弓五式碎片", "帝龍弓四式碎片", "帝龍弩三式鍛造配方", "帝龍手套一式碎片", "帝龍手套三式碎片", "帝龍手套二式碎片", "帝龍手套五式碎片", "帝龍手套四式碎片", "帝龍披風一式碎片", "帝龍披風三式碎片", "帝龍披風二式碎片", "帝龍披風五式碎片", "帝龍披風四式碎片", "帝龍斧一式碎片", "帝龍斧三式碎片", "帝龍斧二式碎片", "帝龍斧五式碎片", "帝龍斧四式碎片", "帝龍晶鑽戒指鍛造配方", "帝龍晶鑽耳環鍛造配方", "帝龍晶鑽項鍊鍛造配方", "帝龍杵一式碎片", "帝龍棉褲一式碎片", "帝龍棉褲三式碎片", "帝龍棉褲二式碎片", "帝龍棉褲五式碎片", "帝龍棉褲四式碎片", "帝龍棍一式碎片", "帝龍棍三式碎片", "帝龍棍三式鍛造配方", "帝龍棍二式碎片", "帝龍棍五式碎片", "帝龍棍四式碎片", "帝龍法杖一式碎片", "帝龍法杖三式鍛造配方", "帝龍法鞋一式碎片", "帝龍法鞋三式碎片", "帝龍法鞋二式碎片", "帝龍法鞋五式碎片", "帝龍法鞋六式碎片", "帝龍法鞋四式碎片", "帝龍爪一式碎片", "帝龍爪三式碎片", "帝龍爪三式鍛造配方", "帝龍爪二式碎片", "帝龍爪五式碎片", "帝龍爪四式碎片", "帝龍盾二式碎片", "帝龍盾五式碎片", "帝龍盾四式碎片", "帝龍袍一式碎片", "帝龍袍三式碎片", "帝龍袍二式碎片", "帝龍袍五式碎片", "帝龍袍四式碎片", "帝龍重型披風一式碎片", "帝龍重型披風三式碎片", "帝龍重型披風二式碎片", "帝龍重型披風五式碎片", "帝龍重型披風四式碎片", "帝龍重戰盔一式碎片", "帝龍重戰盔三式碎片", "帝龍重戰盔二式碎片", "帝龍重戰盔五式碎片", "帝龍重戰盔六式碎片", "帝龍重戰盔四式碎片", "帝龍重戰靴一式碎片", "帝龍重戰靴三式碎片", "帝龍重戰靴二式碎片", "帝龍重戰靴五式碎片", "帝龍重戰靴六式碎片", "帝龍重戰靴四式碎片", "帝龍重腕甲一式碎片", "帝龍重腕甲三式碎片", "帝龍重腕甲二式碎片", "帝龍重腕甲五式碎片", "帝龍重腕甲四式碎片", "帝龍重褲甲一式碎片", "帝龍重褲甲二式碎片", "帝龍重褲甲五式碎片", "帝龍重鎧甲一式碎片", "帝龍重鎧甲三式碎片", "帝龍重鎧甲五式碎片", "帝龍錘一式碎片", "帝龍鱗披風一式碎片", "帝龍鱗披風三式碎片", "帝龍鱗披風二式碎片", "帝龍鱗披風五式碎片", "帝龍鱗披風四式碎片", "帝龍鱗甲一式碎片", "帝龍鱗甲三式碎片", "帝龍鱗甲二式碎片", "帝龍鱗甲五式碎片", "帝龍鱗甲四式碎片", "帝龍鱗盔一式碎片", "帝龍鱗盔三式碎片", "帝龍鱗盔二式碎片", "帝龍鱗盔五式碎片", "帝龍鱗盔六式碎片", "帝龍鱗盔四式碎片", "帝龍鱗褲一式碎片", "帝龍鱗褲三式碎片", "帝龍鱗褲二式碎片", "帝龍鱗褲五式碎片", "帝龍鱗褲四式碎片", "帝龍鱗護手一式碎片", "帝龍鱗護手三式碎片", "帝龍鱗護手二式碎片", "帝龍鱗護手五式碎片", "帝龍鱗護手四式碎片", "帝龍鱗靴一式碎片", "帝龍鱗靴三式碎片", "帝龍鱗靴二式碎片", "帝龍鱗靴五式碎片", "帝龍鱗靴六式碎片", "帝龍鱗靴四式碎片", "幻境劍一式", "幻境劍三式", "幻境劍二式", "幻境劍五式", "幻境劍六式", "幻境劍四式", "幻境匕首一式", "幻境匕首三式", "幻境匕首二式", "幻境匕首五式", "幻境匕首六式", "幻境匕首四式", "幻境幽暗爪三式鍛造配方", "幻境弓一式", "幻境弓三式", "幻境弓二式", "幻境弓五式", "幻境弓六式", "幻境弓四式", "幻境彩翼弩三式鍛造配方", "幻境旋月刀三式鍛造配方", "幻境晶鑽戒指鍛造配方", "幻境晶鑽耳環鍛造配方", "幻境晶鑽項鍊鍛造配方", "幻境杵一式", "幻境杵三式", "幻境杵二式", "幻境杵五式", "幻境杵六式", "幻境杵四式", "幻境棍一式", "幻境棍三式", "幻境棍二式", "幻境棍五式", "幻境棍六式", "幻境棍四式", "幻境機甲棍三式鍛造配方", "幻境玄鐵斧三式鍛造配方", "幻境破曉槍三式鍛造配方", "幻境碧雷錘三式鍛造配方", "幻境紫星圈三式鍛造配方", "幻境翠影匕首三式鍛造配方", "幻境蒼翼弓三式鍛造配方", "幻境重裝戰盔一式碎片", "幻境重裝戰靴一式碎片", "幻境重裝披風一式碎片", "幻境重裝褲甲一式碎片", "幻境重裝護手一式碎片", "幻境重裝鎧甲一式碎片", "幻境金光杵三式鍛造配方", "幻境錘一式", "幻境錘三式", "幻境錘二式", "幻境錘五式", "幻境錘六式", "幻境錘四式", "幻境霞雲法杖三式鍛造配方", "幻境青銅大刀三式鍛造配方", "幻境青霜劍三式鍛造配方", "幻境魔盾一式碎片", "幻境鱗甲一式碎片", "幻境鱗盔一式碎片", "幻境鱗褲一式碎片", "幻境鱗護手一式碎片", "幻境鱗靴一式碎片", "幻翔綢", "幽女之心", "強效傷藥", "強效祕藥", "掣天棉褲", "掣天法袍", "掣天鞋", "揚朱斧", "散羅棍", "斥爪", "新藤皮甲", "新藤皮褲", "新藤竹帽", "新藤護手", "新藤鞋", "斷燐匕首", "日月輪", "明王杖", "暗影弩", "木刺槍", "未孵化的蟲卵", "朱壁圈", "柳葉飛刀", "機密情報", "河蓮葉", "沼氣", "浮世弩", "淚水結晶", "深淵披肩", "深淵棉褲", "深淵法袍", "深淵護手", "深淵鞋", "混鐵箭", "滅殤圈", "漩天大刀", "火煉盔", "火煉盾", "火煉褲甲", "火煉護手", "火煉鎧甲", "火煉鞋", "火虫", "炎離棉褲", "炎離法帽", "炎離法袍", "炎離護手", "炎離鞋", "烈經棉褲", "烈經法帽", "烈經法袍", "烈經鞋", "燕輕鏢", "燦金箭", "獸態圍巾", "獸態皮甲", "獸態皮褲", "獸態護手", "獸態鞋", "獸骨", "玄女之讚", "玄甲鱗片", "玄鳴杵", "玉羅劍", "琉璃刀", "瑤輕匕首", "生命輪碎片", "百刺戟", "百擅弩", "百煉不壞之盔", "百煉不壞戰靴", "百煉不壞護腿", "百煉九轉歸元杵", "百煉佛屠杖", "百煉刃綱鞋", "百煉刃綱鱗盔", "百煉刃綱鱗褲", "百煉刃綱鱗護手", "百煉夜襲圍巾", "百煉夜襲皮甲", "百煉夜襲皮褲", "百煉夜襲護手", "百煉夜襲額帶", "百煉天鐵箭", "百煉宮河錘", "百煉掣天棉褲", "百煉掣天法帽", "百煉掣天護手", "百煉掣天鞋", "百煉漩天大刀", "百煉炎離光輪", "百煉炎離法帽", "百煉炎離法袍", "百煉炎離護手", "百煉炎離鞋", "百煉燦金箭", "百煉琉璃刀", "百煉百落棍", "百煉神角弓", "百煉精鋼箭", "百煉聖龍鱗護手", "百煉聖龍鱗護腿", "百煉聖龍鱗護額", "百煉聖龍鱗鎧", "百煉聖龍鱗靴", "百煉薄熙匕首", "百煉誅天戟", "百煉金凰弩", "百煉風膺爪", "百煉魂眼刀", "百落棍", "皇木盔", "皇木盾", "皇木褲甲", "皇木護手", "皇木鎧甲", "皇木鞋", "盜魂皮甲", "盜魂護手", "盜魂鞋", "盪海斧", "真幻境光盾三式鍛造配方", "真幻境冠三式鍛造配方", "真幻境手套三式鍛造配方", "真幻境法袍三式鍛造配方", "真幻境法褲三式鍛造配方", "真幻境法鞋三式鍛造配方", "真幻境重裝戰盔三式鍛造配方", "真幻境重裝戰靴三式鍛造配方", "真幻境重裝披風三式鍛造配方", "真幻境重裝褲甲三式鍛造配方", "真幻境重裝護手三式鍛造配方", "真幻境重裝鎧甲三式鍛造配方", "真幻境魔盾三式鍛造配方", "真幻境鱗披風三式鍛造配方", "真幻境鱗甲三式鍛造配方", "真幻境鱗盔三式鍛造配方", "真幻境鱗褲三式鍛造配方", "真幻境鱗護手三式鍛造配方", "真幻境鱗靴三式鍛造配方", "硃晶杵", "碧玉劍", "碧血鏢", "磷粉", "祕傳箱一式", "祕傳箱二式", "祕法抗性石", "祕笈:[仙法中階強化技能A]", "祕笈:[仙法中階強化技能B]", "祕笈:[仙法初階強化技能A]", "祕笈:[仙法初階強化技能B]", "祕笈:[仙法高階強化技能A]", "祕笈:[仙法高階強化技能B]", "祕笈:[射手中階強化技能A]", "祕笈:[射手中階強化技能B]", "祕笈:[射手初階強化技能A]", "祕笈:[射手初階強化技能B]", "祕笈:[射手高階強化技能A]", "祕笈:[射手高階強化技能B]", "祕笈:[幻術中階強化技能A]", "祕笈:[幻術中階強化技能B]", "祕笈:[幻術初階強化技能A]", "祕笈:[幻術初階強化技能B]", "祕笈:[幻術高階強化技能A]", "祕笈:[幻術高階強化技能B]", "祕笈:[戰士中階強化技能A]", "祕笈:[戰士中階強化技能B]", "祕笈:[戰士初階強化技能A]", "祕笈:[戰士初階強化技能B]", "祕笈:[戰士高階強化技能A]", "祕笈:[戰士高階強化技能B]", "祕笈:[治療中階強化技能A]", "祕笈:[治療中階強化技能B]", "祕笈:[治療初階強化技能A]", "祕笈:[治療初階強化技能B]", "祕笈:[治療高階強化技能A]", "祕笈:[治療高階強化技能B]", "祕笈:[盜賊中階強化技能A]", "祕笈:[盜賊中階強化技能B]", "祕笈:[盜賊初階強化技能A]", "祕笈:[盜賊初階強化技能B]", "祕笈:[盜賊高階強化技能A]", "祕笈:[盜賊高階強化技能B]", "神羽披風", "神羽護額", "神羽靴", "神羽麟甲", "神羽麟褲", "神羽麟護手", "神角弓", "秘銀箭", "穹靈棉褲", "穹靈法帽", "穹靈法袍", "穹靈護手", "穹靈鞋", "穿空戟", "竄首爪", "竹韌皮褲", "符軌棉褲", "符軌法袍", "符軌鞋", "簡斧", "粗製三眼槍", "粗製散羅棍", "粗製生皮", "粗製碧玉劍", "粗製銅月圈", "粗製鎖木爪", "粗製開木大刀", "精煉生皮", "精靈元神", "紅線斧", "紅首鏢", "紋輕皮褲", "紋輕護手", "純鈞劍", "紫氣法帽", "紫氣法袍", "紫氣護手", "紫氣鞋", "紫狂刀", "紫陀棍", "絕雲杖", "縛魔杖", "繪水棍", "續江杵", "罔向之讚", "罡巨盔", "罡巨褲甲", "罡巨鎧甲", "罡巨鞋", "翠綠晶鑽項鍊", "聖氣盾", "聖氣褲甲", "聖氣鎧甲", "聖氣鞋", "聖甲蟲", "聖言判官袍", "聖龍鱗圓盾", "聖龍鱗護手", "聖龍鱗護腿", "聖龍鱗護額", "聖龍鱗鎧", "聖龍鱗靴", "聚力皮甲", "聚力皮褲", "聚風珠", "臥雲弓", "良質三眼槍", "良質不壞戰靴", "良質不壞護手", "良質不壞鎧甲", "良質伏羲圈", "良質元咒劍", "良質冽羽棉褲", "良質冽羽護手", "良質凌水刀", "良質刃綱鱗護手", "良質刺陀刀", "良質剛盾皮甲", "良質剛盾皮褲", "良質剛盾羽帽", "良質剛盾護手", "良質吞骨匕首", "良質咒鏈棉褲", "良質哞武褲甲", "良質哞武鎧甲", "良質四神弩", "良質地咒棉褲", "良質地咒法袍", "良質墨刀", "良質墬晨棍", "良質夜襲鞋", "良質夜襲額帶", "良質奇麟盔", "良質奇麟褲甲", "良質奇麟護手", "良質奇麟鎧甲", "良質奇麟鞋", "良質奼紫之盔", "良質奼紫戰靴", "良質奼紫盾", "良質奼紫褲甲", "良質妖光棉褲", "良質妖光法帽", "良質妖光法袍", "良質妖光護手", "良質妖光鞋", "良質寒鐵箭", "良質尋天劍", "良質尖木箭", "良質巨蟒護腿", "良質巨蟒鎧", "良質巨蟒靴", "良質巨鷲弓", "良質掣天法袍", "良質掣天鞋", "良質散羅棍", "良質斥爪", "良質新藤皮甲", "良質新藤皮褲", "良質新藤竹帽", "良質新藤鞋", "良質斷燐匕首", "良質暗影弩", "良質木刺槍", "良質朱壁圈", "良質浮世弩", "良質漩天大刀", "良質火煉盔", "良質火煉褲甲", "良質火煉護手", "良質火煉鎧甲", "良質火煉鞋", "良質炎離棉褲", "良質炎離法帽", "良質炎離法袍", "良質炎離護手", "良質炎離鞋", "良質烈經棉褲", "良質烈經法袍", "良質燦金箭", "良質獸態皮甲", "良質獸態皮褲", "良質玉羅劍", "良質百擅弩", "良質盜魂皮甲", "良質盜魂鞋", "良質盪海斧", "良質破空大刀", "良質碧玉劍", "良質神角弓", "良質秘銀箭", "良質穹靈棉褲", "良質穹靈法帽", "良質穹靈法袍", "良質穹靈護手", "良質穹靈鞋", "良質穿空戟", "良質竹韌皮褲", "良質竹韌護手", "良質符軌棉褲", "良質符軌法袍", "良質簡斧", "良質紅線斧", "良質紅首鏢", "良質紋輕皮褲", "良質紋輕護手", "良質純鈞劍", "良質紫氣護手", "良質紫氣鞋", "良質紫陀棍", "良質罡巨盔", "良質罡巨褲甲", "良質罡巨鎧甲", "良質罡巨鞋", "良質聖氣盾", "良質聖氣褲甲", "良質聖氣鎧甲", "良質聖龍鱗圓盾", "良質聖龍鱗鎧", "良質聚力皮甲", "良質聚力皮褲", "良質臥雲弓", "良質薄熙匕首", "良質虎織法袍", "良質虎織護手", "良質虎織鞋", "良質赤麟披風", "良質赤麟盾", "良質赤麟褲甲", "良質輕蠱皮甲", "良質輕蠱皮褲", "良質輕蠱護手", "良質輕蠱骨盔", "良質邪蠱皮褲", "良質邪蠱鞋", "良質金凰弩", "良質銀羽棍", "良質銅月圈", "良質鎖木爪", "良質鏡光鏢", "良質鐵骨戰甲", "良質鐵骨硬角盔", "良質鐵骨護腕", "良質鑿山斧", "良質開木大刀", "良質雙煞槍", "良質震獄錘", "良質霸雲盾", "良質霸雲護手", "良質霸雲額盔", "良質靈護棉褲", "良質靈護法袍", "良質靈護護手", "良質靈護鞋", "良質靈護額帶", "良質青鐵鎧甲", "良質頓空錘", "良質風疾弓", "良質風膺爪", "良質驚藤皮褲", "良質驚藤護手", "良質魂眼刀", "良質鳳靈皮甲", "良質鳳靈皮盔", "良質鳳靈皮褲", "良質鳳靈護手", "良質龍皇刀", "薄熙匕首", "藍閻劍", "虎織棉褲", "虎織法袍", "虎織護手", "虎織鞋", "蟲族秘密文件", "血月", "謎之寶箱", "赤紅土", "赤麟披風", "赤麟盾", "赤麟褲甲", "赤麟鎧甲", "軟毛絮", "輕蠱皮甲", "輕蠱皮褲", "輕蠱鞋", "輕蠱骨盔", "轟落錘", "迷離戒指", "逍光杖", "逐日弓", "遺失的物品", "邪蠱皮甲", "邪蠱皮褲", "邪蠱護手", "邪蠱鞋", "邪蠱骨盔", "醇香蜜", "金凰弩", "金蠱護手", "銀羽棍", "銀色鱗片", "銅月圈", "銅雕箭", "銳木箭", "鋼尖木箭", "鋼鏃木箭", "鎖木爪", "鏡光鏢", "鐵菱木箭", "鐵骨戰甲", "鐵骨硬角盔", "鐵骨箭", "鐵骨角盾", "鐵骨護腕", "鐵骨護腿", "鑌鐵箭", "鑿山斧", "長老密錄", "長耳牙", "閃閃星沙", "開木大刀", "雙煞槍", "震獄錘", "霸雲盾", "霸雲護手", "霸雲鎧甲", "霸雲鞋", "霸雲額盔", "靈奪棉褲", "靈奪護手", "靈護棉褲", "靈護法袍", "靈護護手", "靈護鞋", "靈護額帶", "青鐵鎧甲", "青鐵鞋", "非朱弓", "頓空錘", "風疾弓", "風膺爪", "驚藤皮甲", "驚藤皮褲", "驚藤護手", "高級傷藥", "高級平血液", "高級祕藥", "高階武器核心", "高階防具核心", "高階飾品核心", "鬼骨杖", "鬼齒弓", "魂眼刀", "魔幻項鍊", "魔絲線", "魔花苞", "魔花蜜粉", "魔面盔", "魔面盾", "魔面褲甲", "魔面護手", "魔面鎧甲", "魔面鞋", "鳳靈皮甲", "鳳靈皮盔", "鳳靈皮褲", "鳳靈護手", "鳳靈鞋", "黑曜岩片", "龍之悔", "龍皇刀"]
@@ -576,6 +590,98 @@ for(const n of drops)el('drop').add(new Option(n,n))
 el('drop').onchange=e=>{if(e.target.value)findDrop(e.target.value)}
 const aliases={'朝陽城':1016,'朝阳城':1016,'新手城':1016,'乘風之村':1084,'虎城':1031,'龍城':1028,'幻迷':3000,'迷境':3000}
 const choices=[...ids.map(i=>[nameOf(i),'地圖',i]),...Object.entries(aliases).map(([n,i])=>[n,nameOf(i),i]),...Object.entries(guides).map(([k,v])=>[v[0],'任務與裝備',k,v[1]+' '+v[4].map(s=>s[1]).join(' ')+(k==='townstone'?' 回城石 回城傳送石 房屋仲介 家園 团商 团商人 团屋 团传 朝阳城传送石 團商 團屋':'')+(k==='mage'?' 幻師 掛機點 刷怪 單掛 雙結界 幻術 82 邪惡結界 重力結界 黑暗衝擊 燃魂之火':'')+(k==='clover'?' 防爆幸運草 防爆黃色幸運草 防爆白銀幸運草 防爆紅草 防爆黃草 防爆白銀草 防爆紅色幸運草 兌換商 免費 防爆草':'')]),...ids.flatMap(i=>G[i][2].map(([type,id,n,v])=>[n,nameOf(i)+(type==='m'?' · Lv.'+v:' · NPC'),i,v]))]
+const places=el('places')
+let editing=null
+function closePlaces(){
+ editing=null;places.replaceChildren()
+ for(const id of ['start','end']){
+ const input=el(id)
+ input.value=nameOf(id==='start'?from:to)
+ input.setAttribute('aria-expanded','false')
+ input.removeAttribute('aria-activedescendant')
+ }
+}
+const sortedMaps=ids.slice().sort((a,b)=>nameOf(a).localeCompare(nameOf(b),'zh-Hant'))
+function editPlace(input){
+ closePlaces()
+ editing=input
+ const start=input.id==='start'
+ let index=0,rows=[]
+ const choose=n=>{
+ if(!rows[n])return
+ const [id,,task]=rows[n]
+ input.blur()
+ if(start){
+ show(id,to,guide,stage)
+ el('end').focus({preventScroll:true})
+ }else{
+ show(from,id,task)
+ move(task?'guide':'pathBox')
+ }
+ }
+ function mark(n){
+ if(!rows.length)return
+ places.children[index]?.setAttribute('aria-selected','false')
+ index=(n+rows.length)%rows.length
+ const active=places.children[index]
+ active.setAttribute('aria-selected','true')
+ input.setAttribute('aria-activedescendant',active.id)
+ if(active.offsetTop<places.scrollTop)places.scrollTop=active.offsetTop
+ else if(active.offsetTop+active.offsetHeight>places.scrollTop+places.clientHeight)places.scrollTop=active.offsetTop+active.offsetHeight-places.clientHeight
+ }
+ function list(q){
+ places.replaceChildren();places.className=input.id
+ input.removeAttribute('aria-activedescendant')
+ rows=[];index=0
+ const seen=new Set()
+ if(!start&&q&&('閻破塔11層'.includes(q)||/^閻破塔(十一|11)(層|樓|F)?$/i.test(q)))rows.push([2104,'閻破塔 11 層','yan11'])
+ function add(id,n=''){
+ if(!seen.has(id)){seen.add(id);rows.push([id,n,''])}
+ }
+ if(q){
+ const exact=resolve(q)
+ if(exact)add(exact)
+ for(const id of sortedMaps)if(nameOf(id).includes(q)||String(id)===q)add(id)
+ for(const [n,,id] of choices)if(typeof id==='number'&&n.includes(q))add(id,n)
+ }else for(const id of [start?from:to,1016,2207,2206,...sortedMaps])add(id)
+ rows.forEach(([id,n,task],i)=>{
+ const b=document.createElement('button'),small=document.createElement('span')
+ b.type='button';b.tabIndex=-1;b.id='place-'+i;b.setAttribute('role','option')
+ b.textContent=n||nameOf(id);small.textContent=task?'女媧湖 · 攻略':n?nameOf(id):String(id)
+ b.append(small);b.onmousedown=e=>e.preventDefault();b.onclick=()=>choose(i);places.append(b)
+ })
+ if(!rows.length){const p=document.createElement('p');p.textContent='找不到地點，試試地名或怪物名';places.append(p)}
+ places.scrollTop=0;mark(0)
+ }
+ input.setAttribute('aria-expanded','true')
+ input.select();list('')
+ input.oninput=()=>list(input.value.normalize('NFKC').replace(/\s+/g,''))
+ input.onkeydown=e=>{
+ if(e.isComposing||e.keyCode===229)return
+ if(e.key==='Escape'){input.blur();return}
+ if(['ArrowUp','ArrowDown','Enter'].includes(e.key)){
+ e.preventDefault()
+ if(e.key==='Enter')choose(index)
+ else mark(index+(e.key==='ArrowDown'?1:-1))
+ }
+ }
+}
+for(const id of ['start','end']){
+ const input=el(id)
+ input.onfocus=()=>editPlace(input)
+ input.onblur=()=>{if(editing===input)closePlaces()}
+ input.addEventListener('pointerdown',()=>{if(document.activeElement!==input)input.onmouseup=e=>{e.preventDefault();input.select();input.onmouseup=null}})
+}
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.target.isContentEditable||e.target.closest('input,select,textarea,[role=combobox]'))return
+ const delta=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0
+ if(!delta)return
+ const next=route[route.indexOf(focusId)+delta]
+ if(!next)return
+ e.preventDefault()
+ show(from,to,guide,stage,next,byFoot,+new URLSearchParams(location.search).get('stone'))
+ move('atlas')
+})
 const resolve=s=>{
  if(!s)return
  if(Object.hasOwn(aliases,s))return aliases[s]
